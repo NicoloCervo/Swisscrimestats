@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Homicides in Switzerland · 2009–2025</title>
+  <meta name="description" content="An interactive view of Swiss police homicide statistics by instrument, age, sex and nationality, 2009–2025." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="masthead">
+      <div class="masthead__inner">
+        <div class="brand">
+          <span class="brand__flag" aria-hidden="true"></span>
+          <div class="brand__text">
+            <h1>Homicides in Switzerland</h1>
+            <p>Crimes recorded, solved and their trend by instrument · 2009–2025</p>
+          </div>
+        </div>
+        <div class="masthead__meta">
+          <span class="tag">FSO · Police Crime Statistics</span>
+          <span class="tag tag--muted" id="tableId">T 19.02.04.01.01</span>
+        </div>
+      </div>
+    </header>
+
+    <nav class="datasets" aria-label="Dataset">
+      <button class="dataset is-active" data-dataset="offences">
+        <span class="dataset__label">Offences</span>
+        <span class="dataset__sub">Cases &amp; clearance</span>
+      </button>
+      <button class="dataset" data-dataset="accused">
+        <span class="dataset__label">Accused persons</span>
+        <span class="dataset__sub">Who is charged</span>
+      </button>
+      <button class="dataset" data-dataset="victims">
+        <span class="dataset__label">Victims</span>
+        <span class="dataset__sub">Who is harmed</span>
+      </button>
+    </nav>
+
+    <main class="layout">
+      <aside class="controls" id="controls"></aside>
+
+      <section class="stage">
+        <div class="kpis" id="kpis"></div>
+
+        <div class="panel" id="trendPanel">
+          <div class="panel__head">
+            <div>
+              <h2 class="panel__title" id="trendTitle">Trend over time</h2>
+              <p class="panel__sub" id="trendSub"></p>
+            </div>
+            <div class="legend" id="trendLegend"></div>
+          </div>
+          <div class="chart" id="trendChart"></div>
+        </div>
+
+        <div class="panel" id="yearPanel">
+          <div class="panel__head">
+            <div>
+              <h2 class="panel__title" id="yearTitle">Breakdown by year</h2>
+              <p class="panel__sub" id="yearSub"></p>
+            </div>
+            <div class="yearpick">
+              <button class="yearpick__btn" id="yearPrev" aria-label="Previous year">‹</button>
+              <span class="yearpick__value" id="yearValue">2025</span>
+              <button class="yearpick__btn" id="yearNext" aria-label="Next year">›</button>
+            </div>
+          </div>
+          <div class="chart chart--bars" id="yearChart"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footnotes" id="footnotes"></footer>
+  </div>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
